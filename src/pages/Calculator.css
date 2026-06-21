@@ -1,0 +1,213 @@
+.calculator {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.calculator-header {
+  margin-bottom: var(--space-2);
+}
+
+/* Category Tabs */
+.category-tabs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  -webkit-overflow-scrolling: touch;
+}
+
+.category-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--border-primary);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.category-tab:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.category-tab-active {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+  border-width: 2px;
+}
+
+.tab-icon {
+  font-size: 1.2rem;
+}
+
+.tab-label {
+  font-size: var(--text-sm);
+}
+
+/* Calculator Content */
+.calculator-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.calculator-form-card {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-4));
+}
+
+.form-title {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-1);
+}
+
+.form-description {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-6);
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+/* Emission Preview */
+.emission-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+}
+
+.preview-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.preview-value {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary-400);
+}
+
+/* Success Message */
+.success-message {
+  padding: var(--space-3) var(--space-4);
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: var(--radius-lg);
+  color: var(--color-success);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-sm);
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+/* Recent Entries */
+.recent-entries-card {
+  padding: var(--space-5);
+}
+
+.no-entries {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  text-align: center;
+  padding: var(--space-8) 0;
+}
+
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.recent-item {
+  padding: var(--space-3);
+  background: var(--bg-card);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition-fast);
+}
+
+.recent-item:hover {
+  border-color: var(--border-primary);
+}
+
+.recent-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-1);
+}
+
+.recent-subcat {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.recent-date {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.recent-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recent-input {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.recent-emission {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-400);
+}
+
+.recent-notes {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: var(--space-1);
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .calculator-content {
+    grid-template-columns: 1fr;
+  }
+
+  .calculator-form-card {
+    position: static;
+  }
+
+  .category-tabs {
+    gap: var(--space-1);
+  }
+
+  .category-tab {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
+  }
+}

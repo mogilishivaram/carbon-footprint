@@ -1,0 +1,171 @@
+/**
+ * Accessibility Styles — WCAG 2.1 AA Compliance
+ * Focus indicators, screen-reader utilities, reduced motion,
+ * high contrast mode, skip links.
+ */
+
+/* ---- Screen Reader Only ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ---- Skip to Main Content Link ---- */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-primary-500);
+  color: white;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+  z-index: 10000;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* ---- Focus Indicators ---- */
+*:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Remove outline for mouse clicks, keep for keyboard */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---- Reduced Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* User preference for reduced motion */
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ---- High Contrast Mode ---- */
+[data-high-contrast="true"] {
+  --border-primary: #e2e8f0;
+  --border-secondary: #f1f5f9;
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+}
+
+[data-high-contrast="true"] .btn {
+  border: 2px solid currentColor;
+}
+
+[data-high-contrast="true"] .card {
+  border: 2px solid var(--border-primary);
+}
+
+[data-high-contrast="true"] .input,
+[data-high-contrast="true"] .select {
+  border: 2px solid var(--border-primary);
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .card,
+  .input,
+  .select {
+    border: 1px solid ButtonText;
+  }
+
+  .progress-fill {
+    background: Highlight;
+  }
+
+  .badge-circle {
+    border: 2px solid ButtonText;
+  }
+}
+
+/* ---- Touch Targets ---- */
+@media (pointer: coarse) {
+  .btn,
+  .nav-item,
+  .mobile-nav-item,
+  .category-tab {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ---- Animations (when allowed) ---- */
+.animate-fade-in {
+  animation: fadeIn var(--transition-base) ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn var(--transition-base) ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp var(--transition-base) ease-out;
+}
+
+.animate-badge-unlock {
+  animation: badgeUnlock 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes badgeUnlock {
+  0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+  60% { transform: scale(1.15) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* ---- Gradient Text Utility ---- */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary-400), var(--color-accent-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---- Font Utilities ---- */
+.font-mono {
+  font-family: var(--font-mono);
+}

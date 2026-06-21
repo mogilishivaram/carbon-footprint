@@ -1,0 +1,268 @@
+.achievements {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.achievements-header {
+  margin-bottom: var(--space-2);
+}
+
+/* Level & Stats Row */
+.level-stats-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.level-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.level-display {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.level-big-icon {
+  font-size: 3rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.level-number {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.level-name {
+  display: block;
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-heading);
+}
+
+.level-next {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  text-align: right;
+}
+
+/* Streak Card */
+.streak-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.streak-display {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.streak-big-fire {
+  font-size: 2.5rem;
+  animation: float 2s ease-in-out infinite;
+}
+
+.streak-count {
+  display: block;
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent-400);
+  line-height: 1;
+}
+
+.streak-label {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+.streak-meta {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.streak-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.streak-stat-label {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.streak-stat-value {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+/* Badge Count Card */
+.badge-count-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.badge-count-display {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.badge-count-icon {
+  font-size: 2.5rem;
+}
+
+.badge-count-number {
+  display: block;
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.badge-count-label {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+/* Badge Section */
+.badge-section {
+  margin-bottom: 0;
+}
+
+.badge-section-title {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--space-4);
+}
+
+.badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  transition: background var(--transition-fast);
+}
+
+.badge-item:hover {
+  background: var(--bg-card-hover);
+}
+
+.badge-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.badge-rarity {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.badge-unlock-date {
+  font-size: 0.6rem;
+  color: var(--text-tertiary);
+}
+
+.badge-desc {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  line-height: 1.3;
+  max-width: 120px;
+}
+
+/* Level Roadmap */
+.level-roadmap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.roadmap-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-secondary);
+  background: var(--bg-card);
+  opacity: 0.5;
+  transition: all var(--transition-fast);
+  flex: 1;
+  min-width: 140px;
+}
+
+.roadmap-reached {
+  opacity: 1;
+  border-color: var(--color-primary-500);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.roadmap-current {
+  opacity: 1;
+  border-color: var(--color-accent-400);
+  box-shadow: var(--shadow-glow-accent);
+}
+
+.roadmap-icon {
+  font-size: 1.5rem;
+}
+
+.roadmap-level {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-weight: var(--font-weight-medium);
+}
+
+.roadmap-title {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.roadmap-xp {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .level-stats-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .badge-grid { grid-template-columns: repeat(3, 1fr); }
+  .level-roadmap { flex-direction: column; }
+}
